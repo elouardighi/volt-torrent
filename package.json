@@ -1,0 +1,58 @@
+{
+  "name": "volt-torrent",
+  "version": "1.0.0",
+  "description": "Volt — a lightning-fast torrent client with multi-source downloads",
+  "main": "src/main.js",
+  "license": "MIT",
+  "author": "Volt",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "engine": "node scripts/fetch-aria2.mjs",
+    "icon": "node scripts/make-icon.mjs",
+    "mcp": "node mcp/server.js",
+    "postinstall": "node scripts/fetch-aria2.mjs && node scripts/make-icon.mjs"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.0"
+  },
+  "build": {
+    "appId": "com.volt.client",
+    "productName": "Volt",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "artifactName": "Volt-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Volt-Portable-${version}.${ext}"
+    }
+  }
+}

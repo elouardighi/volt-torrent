@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'" />
+  <title>Volt</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ---------------------------------------------------- sidebar -->
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>Volt</strong>
+          <span>torrent client</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <div class="nav-label">Library</div>
+        <button class="nav-item" data-view="torrents" data-filter="all">
+          <span class="nav-ico" data-ico="download"></span><span class="nav-txt">All downloads</span><span class="count" data-count="all">0</span>
+        </button>
+        <button class="nav-item" data-view="torrents" data-filter="downloading">
+          <span class="nav-ico" data-ico="bolt"></span><span class="nav-txt">Downloading</span><span class="count" data-count="downloading">0</span>
+        </button>
+        <button class="nav-item" data-view="torrents" data-filter="seeding">
+          <span class="nav-ico" data-ico="seed"></span><span class="nav-txt">Seeding</span><span class="count" data-count="seeding">0</span>
+        </button>
+        <button class="nav-item" data-view="torrents" data-filter="completed">
+          <span class="nav-ico" data-ico="check"></span><span class="nav-txt">Completed</span><span class="count" data-count="completed">0</span>
+        </button>
+        <button class="nav-item" data-view="torrents" data-filter="errors">
+          <span class="nav-ico" data-ico="alert"></span><span class="nav-txt">Errors</span><span class="count" data-count="errors">0</span>
+        </button>
+
+        <div class="nav-label">Explore</div>
+        <button class="nav-item" data-view="discovery" data-filter="">
+          <span class="nav-ico" data-ico="compass"></span><span class="nav-txt">Discovery</span>
+        </button>
+        <button class="nav-item" data-view="rss" data-filter="">
+          <span class="nav-ico" data-ico="rss"></span><span class="nav-txt">RSS feeds</span>
+        </button>
+
+        <div class="nav-label">System</div>
+        <button class="nav-item" data-view="settings" data-filter="">
+          <span class="nav-ico" data-ico="sliders"></span><span class="nav-txt">Settings</span>
+        </button>
+      </nav>
+
+      <div class="rail-foot">
+        <div class="engine-pill" id="enginePill">
+          <span class="dot"></span>
+          <div>
+            <strong id="engineState">Starting…</strong>
+            <span id="engineVersion">aria2</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ---------------------------------------------------- main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="viewTitle">All downloads</h1>
+          <span id="viewSub"></span>
+        </div>
+        <div class="topbar-tools">
+          <label class="search" id="searchWrap">
+            <span class="search-ico" data-ico="search"></span>
+            <input id="search" type="text" placeholder="Search torrents" spellcheck="false" />
+          </label>
+          <div class="chips">
+            <div class="chip down" title="Download speed">
+              <span data-ico="download"></span><b id="chipDown">0 B/s</b>
+            </div>
+            <div class="chip up" title="Upload speed">
+              <span data-ico="upload"></span><b id="chipUp">0 B/s</b>
+            </div>
+          </div>
+          <button class="btn primary" id="btnAdd">
+            <span data-ico="plus"></span> Add torrent
+          </button>
+        </div>
+      </header>
+
+      <div class="content" id="content"></div>
+    </main>
+
+    <!-- ---------------------------------------------------- detail -->
+    <aside class="detail" id="detail" hidden></aside>
+  </div>
+
+  <!-- ---------------------------------------------------- overlays -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="js/util.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

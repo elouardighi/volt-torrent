@@ -1,0 +1,5 @@
+node_modules/
+dist/
+bin/aria2c.exe
+build/icon.png
+*.log
